@@ -24,5 +24,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           pip install pytest
+      - name: Generate synthetic dataset
+        run: python -m src.data_generation
+      - name: Validate data and build charts
+        run: python -m src.analyze_data
       - name: Run tests
         run: pytest -q

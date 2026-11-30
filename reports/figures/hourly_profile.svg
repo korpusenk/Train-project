@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="76" y="38" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172033">Average passengers by hour</text>
+<line x1="76" y1="388" x2="972" y2="388" stroke="#e5e7eb"/>
+<text x="64" y="393" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">0</text>
+<line x1="76" y1="310" x2="972" y2="310" stroke="#e5e7eb"/>
+<text x="64" y="315" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">26</text>
+<line x1="76" y1="232" x2="972" y2="232" stroke="#e5e7eb"/>
+<text x="64" y="237" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">52</text>
+<line x1="76" y1="154" x2="972" y2="154" stroke="#e5e7eb"/>
+<text x="64" y="159" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">77</text>
+<line x1="76" y1="76" x2="972" y2="76" stroke="#e5e7eb"/>
+<text x="64" y="81" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">103</text>
+<text x="20" y="232" transform="rotate(-90 20 232)" font-family="Arial" font-size="13" fill="#596273">Passengers per hour</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="76.0,362.9 115.0,370.8 153.9,375.2 192.9,379.4 231.8,375.5 270.8,357.0 309.7,300.6 348.7,196.4 387.7,131.6 426.6,197.9 465.6,235.7 504.5,243.9 543.5,226.8 582.4,220.8 621.4,216.5 660.3,205.4 699.3,178.0 738.3,124.8 777.2,109.4 816.2,176.1 855.1,250.7 894.1,291.9 933.0,324.7 972.0,345.9"/>
+<text x="76" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">00:00</text>
+<text x="192.8695652173913" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">03:00</text>
+<text x="309.7391304347826" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">06:00</text>
+<text x="426.60869565217394" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">09:00</text>
+<text x="543.4782608695652" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">12:00</text>
+<text x="660.3478260869565" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">15:00</text>
+<text x="777.2173913043479" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">18:00</text>
+<text x="894.0869565217391" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">21:00</text>
+<line x1="76" y1="458" x2="100" y2="458" stroke="#2563eb" stroke-width="3"/>
+<text x="108" y="463" font-family="Arial" font-size="12" fill="#374151">All days</text>
+</svg>
