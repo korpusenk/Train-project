@@ -133,14 +133,14 @@ def main() -> None:
     split = frame.groupby(["is_weekend", "hour"])["passengers"].mean()
 
     render_line_chart(
-        "Среднее число пассажиров по часам",
+        "Средний пассажиропоток по часам",
         [("Все дни", hourly.tolist(), "#2563eb")],
         [f"{hour:02d}:00" for hour in range(24)],
         FIGURES / "hourly_profile.svg", "Пассажиров в час",
     )
     render_line_chart(
         "Суммарный пассажиропоток по дням",
-        [("Passengers", daily.tolist(), "#0f766e")],
+        [("Пассажиры", daily.tolist(), "#0f766e")],
         [date[5:] for date in daily.index],
         FIGURES / "daily_passengers.svg", "Пассажиров в день",
     )
@@ -193,8 +193,15 @@ def main() -> None:
 ## Описательная статистика
 
 - Диапазон числа пассажиров: {checks['passengers_min']}–{checks['passengers_max']} за час.
-- Среднее число пассажиров: {checks['passengers_mean']} за час.
+- Среднее число пассажиров: {checks['passengers_mean']:.2f} за час.
+- Общее число пассажиров по всем синтетическим почасовым наблюдениям: {int(frame['passengers'].sum())}.
+- Среднее число пассажиров в будние дни: {frame.loc[~frame['is_weekend'], 'passengers'].mean():.2f} за час.
+- Среднее число пассажиров в выходные дни: {frame.loc[frame['is_weekend'], 'passengers'].mean():.2f} за час.
 - Число наблюдений с признаком события: {checks['event_hours']} часов.
+
+## Интерпретация результатов
+
+Нулевые значения в таблице означают отсутствие нарушений по перечисленным проверкам, но не подтверждают точность будущей модели прогноза. Её качество оценивается отдельно на тестовой выборке.
 
 ## Основные наблюдения
 
