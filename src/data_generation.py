@@ -9,6 +9,7 @@ import pandas as pd
 OUTPUT = Path("data/processed/passengers.csv")
 START_DATE = "2026-09-01"
 DEFAULT_DAYS = 56
+DAY_NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
 WEEKDAY_PROFILE = [9, 6, 4, 3, 4, 12, 35, 78, 105, 72, 48, 42,
                    45, 46, 48, 55, 72, 100, 112, 84, 55, 38, 25, 15]
@@ -35,9 +36,9 @@ class DeterministicRandom:
 
 
 def generate_data(days: int = DEFAULT_DAYS, seed: int = 42) -> pd.DataFrame:
-    """Generate hourly observations with commute peaks, weekends and events."""
-    if days < 28:
-        raise ValueError("days must be at least 28 to cover four weeks")
+    """Generate hourly observations; small periods are allowed for unit tests."""
+    if days < 1:
+        raise ValueError("days must be positive")
 
     rng = DeterministicRandom(seed)
     timestamps = pd.date_range(START_DATE, periods=days * 24, freq="h")
@@ -46,7 +47,7 @@ def generate_data(days: int = DEFAULT_DAYS, seed: int = 42) -> pd.DataFrame:
     for day_index in range(days):
         day_start = timestamps[day_index * 24]
         temperature = round(
-            11 + 4 * math.sin(2 * math.pi * day_index / days)
+            11 + 4 * math.sin(2 * math.pi * day_index / DEFAULT_DAYS)
             + rng.normal() * 2,
             1,
         )
@@ -77,7 +78,7 @@ def generate_data(days: int = DEFAULT_DAYS, seed: int = 42) -> pd.DataFrame:
                 "date": timestamp.strftime("%Y-%m-%d"),
                 "hour": hour,
                 "day_of_week": day_of_week,
-                "day_name": timestamp.strftime("%a"),
+                "day_name": DAY_NAMES[day_of_week],
                 "is_weekend": is_weekend,
                 "temperature_c": temperature,
                 "rain_mm": rain,
