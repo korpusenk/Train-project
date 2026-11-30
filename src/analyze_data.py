@@ -62,7 +62,7 @@ def render_line_chart(title: str, series: list[tuple[str, list[float], str]],
 
 def validate_data(data: pd.DataFrame) -> dict:
     missing_columns = sorted(REQUIRED_COLUMNS - set(data.columns))
-    if missing_столбцов:
+    if missing_columns:
         raise ValueError(f"Missing required столбцов: {missing_columns}")
 
     parsed = data.copy()
@@ -72,7 +72,7 @@ def validate_data(data: pd.DataFrame) -> dict:
     negative_passengers = int((parsed["passengers"] < 0).sum())
     negative_rainfall = int((parsed["rain_mm"] < 0).sum())
     invalid_hours = int((~parsed["hour"].between(0, 23)).sum())
-    invalid_weekдней = int((~parsed["day_of_week"].between(0, 6)).sum())
+    invalid_weekdays = int((~parsed["day_of_week"].between(0, 6)).sum())
     intervals = parsed["timestamp"].diff().dropna()
     out_of_order = int((intervals <= pd.Timedelta(0)).sum())
     non_hourly_intervals = int((intervals != pd.Timedelta(hours=1)).sum())
@@ -92,7 +92,7 @@ def validate_data(data: pd.DataFrame) -> dict:
         "negative_passengers": negative_passengers,
         "negative_rainfall": negative_rainfall,
         "invalid_hours": invalid_hours,
-        "invalid_weekдней": invalid_weekдней,
+        "invalid_weekdays": invalid_weekdays,
         "out_of_order_timestamps": out_of_order,
         "non_hourly_intervals": non_hourly_intervals,
         "date_mismatch": date_mismatch,
@@ -107,7 +107,7 @@ def validate_data(data: pd.DataFrame) -> dict:
     failures = [
         key for key in (
             "missing_cells", "duplicate_timestamps", "negative_passengers",
-            "negative_rainfall", "invalid_hours", "invalid_weekдней",
+            "negative_rainfall", "invalid_hours", "invalid_weekdays",
             "out_of_order_timestamps", "non_hourly_intervals",
             "date_mismatch", "hour_mismatch", "weekday_mismatch",
             "weekend_mismatch",
@@ -160,7 +160,7 @@ def main() -> None:
         ("Отрицательное число пассажиров", "negative_passengers"),
         ("Отрицательные значения осадков", "negative_rainfall"),
         ("Некорректные значения часа", "invalid_hours"),
-        ("Некорректные значения дня недели", "invalid_weekдней"),
+        ("Некорректные значения дня недели", "invalid_weekdays"),
         ("Нарушение порядка времени", "out_of_order_timestamps"),
         ("Интервалы, отличные от одного часа", "non_hourly_intervals"),
         ("Несоответствие даты отметке времени", "date_mismatch"),
