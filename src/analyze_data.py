@@ -63,7 +63,7 @@ def render_line_chart(title: str, series: list[tuple[str, list[float], str]],
 def validate_data(data: pd.DataFrame) -> dict:
     missing_columns = sorted(REQUIRED_COLUMNS - set(data.columns))
     if missing_columns:
-        raise ValueError(f"Missing required столбцов: {missing_columns}")
+        raise ValueError(f"Отсутствуют обязательные столбцы: {missing_columns}")
 
     parsed = data.copy()
     parsed["timestamp"] = pd.to_datetime(parsed["timestamp"], errors="coerce")
@@ -177,7 +177,7 @@ def main() -> None:
 
 - Источник: синтетические данные, созданные скриптом `src/data_generation.py`.
 - Частота наблюдений: один раз в час.
-- Period: {checks['date_start']} — {checks['date_end']} ({checks['rows'] // 24} дней).
+- Период: {checks['date_start']} — {checks['date_end']} ({checks['rows'] // 24} дней).
 - Строк: {checks['rows']}; столбцов: {checks['columns']}.
 - Целевая переменная: `passengers` — число пассажиров за один час.
 - Дополнительные признаки: час, день недели, признак выходного, синтетическая температура, количество осадков и признак события.
