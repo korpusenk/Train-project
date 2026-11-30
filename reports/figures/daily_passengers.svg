@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="76" y="38" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172033">Daily passenger totals</text>
+<line x1="76" y1="388" x2="972" y2="388" stroke="#e5e7eb"/>
+<text x="64" y="393" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">0</text>
+<line x1="76" y1="310" x2="972" y2="310" stroke="#e5e7eb"/>
+<text x="64" y="315" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">350</text>
+<line x1="76" y1="232" x2="972" y2="232" stroke="#e5e7eb"/>
+<text x="64" y="237" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">701</text>
+<line x1="76" y1="154" x2="972" y2="154" stroke="#e5e7eb"/>
+<text x="64" y="159" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">1051</text>
+<line x1="76" y1="76" x2="972" y2="76" stroke="#e5e7eb"/>
+<text x="64" y="81" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">1401</text>
+<text x="20" y="232" transform="rotate(-90 20 232)" font-family="Arial" font-size="13" fill="#596273">Passengers per day</text>
+<polyline fill="none" stroke="#0f766e" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="76.0,140.2 92.3,144.2 108.6,133.7 124.9,122.6 141.2,199.6 157.5,224.8 173.7,109.4 190.0,136.8 206.3,131.0 222.6,139.9 238.9,122.3 255.2,208.3 271.5,243.0 287.8,150.4 304.1,147.7 320.4,141.7 336.7,136.2 352.9,123.5 369.2,204.1 385.5,224.6 401.8,130.6 418.1,142.8 434.4,134.1 450.7,129.7 467.0,135.5 483.3,202.1 499.6,236.6 515.9,160.9 532.1,133.9 548.4,131.5 564.7,152.6 581.0,133.5 597.3,205.8 613.6,238.8 629.9,115.2 646.2,141.5 662.5,135.5 678.8,127.2 695.1,117.2 711.3,205.6 727.6,226.8 743.9,165.5 760.2,140.4 776.5,129.5 792.8,129.2 809.1,115.0 825.4,199.8 841.7,226.6 858.0,111.7 874.3,139.9 890.5,125.2 906.8,146.6 923.1,131.7 939.4,200.1 955.7,228.8 972.0,164.2"/>
+<text x="76" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">09-01</text>
+<text x="190.03636363636363" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">09-08</text>
+<text x="304.07272727272726" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">09-15</text>
+<text x="418.1090909090909" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">09-22</text>
+<text x="532.1454545454545" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">09-29</text>
+<text x="646.1818181818181" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">10-06</text>
+<text x="760.2181818181818" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">10-13</text>
+<text x="874.2545454545455" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">10-20</text>
+<line x1="76" y1="458" x2="100" y2="458" stroke="#0f766e" stroke-width="3"/>
+<text x="108" y="463" font-family="Arial" font-size="12" fill="#374151">Passengers</text>
+</svg>
