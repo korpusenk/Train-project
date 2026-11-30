@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="480" viewBox="0 0 1000 480">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="76" y="38" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172033">Weekday and weekend hourly profiles</text>
+<text x="76" y="38" font-family="Arial,sans-serif" font-size="24" font-weight="bold" fill="#172033">Почасовой пассажиропоток: будни и выходные</text>
 <line x1="76" y1="388" x2="972" y2="388" stroke="#e5e7eb"/>
 <text x="64" y="393" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">0</text>
 <line x1="76" y1="310" x2="972" y2="310" stroke="#e5e7eb"/>
@@ -11,7 +11,7 @@
 <text x="64" y="159" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">95</text>
 <line x1="76" y1="76" x2="972" y2="76" stroke="#e5e7eb"/>
 <text x="64" y="81" text-anchor="end" font-family="Arial" font-size="12" fill="#596273">127</text>
-<text x="20" y="232" transform="rotate(-90 20 232)" font-family="Arial" font-size="13" fill="#596273">Average passengers per hour</text>
+<text x="20" y="232" transform="rotate(-90 20 232)" font-family="Arial" font-size="13" fill="#596273">Среднее число пассажиров в час</text>
 <polyline fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="76.0,365.1 115.0,372.4 153.9,377.7 192.9,380.0 231.8,377.1 270.8,358.3 309.7,299.2 348.7,188.3 387.7,125.6 426.6,211.5 465.6,265.4 504.5,285.4 543.5,274.9 582.4,273.6 621.4,267.3 660.3,247.0 699.3,209.6 738.3,139.1 777.2,109.4 816.2,175.2 855.1,251.9 894.1,295.6 933.0,326.7 972.0,349.0"/>
 <polyline fill="none" stroke="#d97706" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="76.0,374.0 115.0,378.2 153.9,377.4 192.9,383.4 231.8,379.7 270.8,374.4 309.7,361.6 348.7,342.8 387.7,315.6 426.6,289.1 465.6,262.0 504.5,235.0 543.5,212.6 582.4,198.8 621.4,202.4 660.3,221.8 699.3,237.5 738.3,262.3 777.2,293.0 816.2,317.8 855.1,338.2 894.1,346.0 933.0,361.3 972.0,365.8"/>
 <text x="76" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">00:00</text>
@@ -23,7 +23,7 @@
 <text x="777.2173913043479" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">18:00</text>
 <text x="894.0869565217391" y="426" text-anchor="middle" font-family="Arial" font-size="11" fill="#596273">21:00</text>
 <line x1="76" y1="458" x2="100" y2="458" stroke="#2563eb" stroke-width="3"/>
-<text x="108" y="463" font-family="Arial" font-size="12" fill="#374151">Weekdays</text>
+<text x="108" y="463" font-family="Arial" font-size="12" fill="#374151">Будни</text>
 <line x1="266" y1="458" x2="290" y2="458" stroke="#d97706" stroke-width="3"/>
-<text x="298" y="463" font-family="Arial" font-size="12" fill="#374151">Weekends</text>
+<text x="298" y="463" font-family="Arial" font-size="12" fill="#374151">Выходные</text>
 </svg>
