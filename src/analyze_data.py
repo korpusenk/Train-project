@@ -43,7 +43,8 @@ def render_line_chart(title: str, series: list[tuple[str, list[float], str]],
             x = left + (plot_w * index / max(1, len(points) - 1))
             y = top + plot_h - (plot_h * value / y_max)
             coords.append(f"{x:.1f},{y:.1f}")
-        parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="{" ".join(coords)}"/>')
+        joined = " ".join(coords)
+        parts.append(f'<polyline fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="{joined}"/>')
 
     step = max(1, len(labels) // 8)
     for index in range(0, len(labels), step):
@@ -69,9 +70,17 @@ def validate_data(data: pd.DataFrame) -> dict:
     missing_cells = int(parsed.isna().sum().sum())
     duplicate_timestamps = int(parsed["timestamp"].duplicated().sum())
     negative_passengers = int((parsed["passengers"] < 0).sum())
+    negative_rainfall = int((parsed["rain_mm"] < 0).sum())
     invalid_hours = int((~parsed["hour"].between(0, 23)).sum())
     invalid_weekdays = int((~parsed["day_of_week"].between(0, 6)).sum())
-    out_of_order = int((parsed["timestamp"].diff().dropna() <= pd.Timedelta(0)).sum())
+    intervals = parsed["timestamp"].diff().dropna()
+    out_of_order = int((intervals <= pd.Timedelta(0)).sum())
+    non_hourly_intervals = int((intervals != pd.Timedelta(hours=1)).sum())
+    date_mismatch = int((parsed["date"] != parsed["timestamp"].dt.strftime("%Y-%m-%d")).sum())
+    hour_mismatch = int((parsed["hour"] != parsed["timestamp"].dt.hour).sum())
+    weekday_mismatch = int((parsed["day_of_week"] != parsed["timestamp"].dt.dayofweek).sum())
+    weekend_expected = parsed["timestamp"].dt.dayofweek >= 5
+    weekend_mismatch = int((parsed["is_weekend"].astype(bool) != weekend_expected).sum())
 
     checks = {
         "rows": int(len(parsed)),
@@ -81,9 +90,15 @@ def validate_data(data: pd.DataFrame) -> dict:
         "missing_cells": missing_cells,
         "duplicate_timestamps": duplicate_timestamps,
         "negative_passengers": negative_passengers,
+        "negative_rainfall": negative_rainfall,
         "invalid_hours": invalid_hours,
         "invalid_weekdays": invalid_weekdays,
         "out_of_order_timestamps": out_of_order,
+        "non_hourly_intervals": non_hourly_intervals,
+        "date_mismatch": date_mismatch,
+        "hour_mismatch": hour_mismatch,
+        "weekday_mismatch": weekday_mismatch,
+        "weekend_mismatch": weekend_mismatch,
         "passengers_min": int(parsed["passengers"].min()),
         "passengers_max": int(parsed["passengers"].max()),
         "passengers_mean": round(float(parsed["passengers"].mean()), 2),
@@ -92,7 +107,10 @@ def validate_data(data: pd.DataFrame) -> dict:
     failures = [
         key for key in (
             "missing_cells", "duplicate_timestamps", "negative_passengers",
-            "invalid_hours", "invalid_weekdays", "out_of_order_timestamps",
+            "negative_rainfall", "invalid_hours", "invalid_weekdays",
+            "out_of_order_timestamps", "non_hourly_intervals",
+            "date_mismatch", "hour_mismatch", "weekday_mismatch",
+            "weekend_mismatch",
         ) if checks[key] != 0
     ]
     if failures:
@@ -136,6 +154,23 @@ def main() -> None:
         FIGURES / "weekday_weekend.svg", "Average passengers per hour",
     )
 
+    check_rows = [
+        ("Missing cells", "missing_cells"),
+        ("Duplicate timestamps", "duplicate_timestamps"),
+        ("Negative passenger counts", "negative_passengers"),
+        ("Negative rainfall values", "negative_rainfall"),
+        ("Invalid hour values", "invalid_hours"),
+        ("Invalid weekday values", "invalid_weekdays"),
+        ("Out-of-order timestamps", "out_of_order_timestamps"),
+        ("Intervals other than one hour", "non_hourly_intervals"),
+        ("Date feature mismatches", "date_mismatch"),
+        ("Hour feature mismatches", "hour_mismatch"),
+        ("Weekday feature mismatches", "weekday_mismatch"),
+        ("Weekend feature mismatches", "weekend_mismatch"),
+    ]
+    quality_table = "\n".join(
+        f"| {label} | {checks[key]} |" for label, key in check_rows
+    )
     report = f"""# Data quality and exploratory analysis
 
 ## Dataset
@@ -151,12 +186,7 @@ def main() -> None:
 
 | Check | Result |
 |---|---:|
-| Missing cells | {checks['missing_cells']} |
-| Duplicate timestamps | {checks['duplicate_timestamps']} |
-| Negative passenger counts | {checks['negative_passengers']} |
-| Invalid hour values | {checks['invalid_hours']} |
-| Invalid weekday values | {checks['invalid_weekdays']} |
-| Out-of-order timestamps | {checks['out_of_order_timestamps']} |
+{quality_table}
 
 All automated data-quality checks passed.
 

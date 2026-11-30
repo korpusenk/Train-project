@@ -1,5 +1,7 @@
 import pandas as pd
+import pytest
 
+from src.analyze_data import validate_data
 from src.data_generation import generate_data
 from src.train_model import add_features, safe_mape
 
@@ -7,7 +9,10 @@ from src.train_model import add_features, safe_mape
 def test_generate_data_has_expected_rows_and_columns():
     data = generate_data(days=7, seed=7)
     assert len(data) == 7 * 24
-    assert list(data.columns) == ["timestamp", "passengers"]
+    assert list(data.columns) == [
+        "timestamp", "date", "hour", "day_of_week", "day_name",
+        "is_weekend", "temperature_c", "rain_mm", "event_flag", "passengers",
+    ]
     assert data["passengers"].ge(0).all()
 
 
@@ -32,3 +37,19 @@ def test_safe_mape_ignores_zero_actual_values():
 
 def test_safe_mape_returns_none_when_all_actuals_are_zero():
     assert safe_mape([0, 0], [1, 2]) is None
+
+
+def test_full_dataset_passes_quality_checks():
+    data = generate_data(days=56)
+    checks = validate_data(data)
+    assert checks["rows"] == 56 * 24
+    assert checks["missing_cells"] == 0
+    assert checks["duplicate_timestamps"] == 0
+    assert checks["non_hourly_intervals"] == 0
+
+
+def test_quality_checks_reject_duplicate_timestamps():
+    data = generate_data(days=28)
+    data.loc[1, "timestamp"] = data.loc[0, "timestamp"]
+    with pytest.raises(ValueError, match="duplicate_timestamps"):
+        validate_data(data)
