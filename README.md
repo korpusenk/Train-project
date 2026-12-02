@@ -1,93 +1,52 @@
-# Прогнозирование пассажиропотока
+# Passenger Flow Forecasting
 
-Учебный прототип для анализа и прогнозирования пассажиропотока на маршруте.
+Educational machine learning prototype for passenger-flow analysis, forecasting and interactive visualization.
 
-## Цель проекта
+## Project goal
 
-Подготовить почасовые данные о пассажиропотоке, обучить и оценить модель машинного обучения, а затем показать исторические значения и прогноз в интерактивном веб-приложении на Streamlit.
+The project prepares hourly passenger-flow data, trains a forecasting model and displays historical values and predictions in a Streamlit application.
 
-## Команда и зоны ответственности
+## Data
 
-| Участник | Ответственность | Основные результаты |
-|---|---|---|
-| Алексей Корпусенко | Данные и аналитика | Синтетический набор данных, проверка качества, графики |
-| Азат Садыков | Машинное обучение | Подготовка признаков, обучение модели, оценка MAE и MAPE |
-| Петренко Роман | Веб-приложение | Интерфейс Streamlit, интеграция модели, демонстрация проекта |
+The project uses a synthetic dataset. It does not contain official railway statistics or real passenger records.
 
-## Данные и аналитика
+The dataset includes time-related fields, weather-like synthetic values, event indicators and hourly passenger counts.
 
-В файле `data/processed/passengers.csv` находится синтетический набор данных за 56 дней (1 344 почасовые записи). Все значения искусственные и не являются официальной статистикой перевозчика.
+## Workflow
 
-| Поле | Описание |
-|---|---|
-| `timestamp` | Дата и время наблюдения |
-| `date` | Календарная дата |
-| `hour` | Час суток, от 0 до 23 |
-| `day_of_week` | День недели: понедельник — 0, воскресенье — 6 |
-| `day_name` | Краткое название дня недели |
-| `is_weekend` | Признак выходного дня |
-| `temperature_c` | Синтетическая температура, °C |
-| `rain_mm` | Синтетическое количество осадков, мм |
-| `event_flag` | Признак условного массового события |
-| `passengers` | Целевая переменная: число пассажиров за час |
+1. Generate and validate the data.
+2. Build time-based features.
+3. Train the model.
+4. Save the model with Joblib.
+5. Display forecasts in Streamlit.
 
-Подробный отчёт о качестве данных и три графика находятся в каталоге `reports/`.
+## Metrics
 
-Чтобы повторно сформировать данные, проверить их качество и построить графики, выполните:
+The project reports MAE and MAPE when metrics are available in the generated reports.
+
+## Installation
 
 ```bash
-python -m src.data_generation
-python -m src.analyze_data
+pip install -r requirements.txt
 ```
 
-## Структура проекта
+## Run the application
 
-```text
-Train-project/
-├── .github/
-├── app.py
-├── data/processed/passengers.csv
-├── models/
-├── reports/
-│   ├── data_quality_report.md
-│   └── figures/
-├── src/
-│   ├── analyze_data.py
-│   ├── data_generation.py
-│   └── train_model.py
-├── tests/
-├── requirements.txt
-└── README.md
+```bash
+streamlit run app.py
 ```
 
-## Быстрый запуск
+If generated data or a trained model is missing, follow the instructions shown by the application.
 
-1. Создайте виртуальное окружение:
+## Repository structure
 
-   ```bash
-   python -m venv .venv
-   ```
+- `data/` — processed synthetic data
+- `models/` — saved model artifacts
+- `reports/` — metrics and analysis
+- `src/` — data and training modules
+- `tests/` — automated checks
+- `app.py` — Streamlit application
 
-2. Активируйте его:
-   - Windows: `.venv\\Scripts\\activate`
-   - macOS/Linux: `source .venv/bin/activate`
+## Limitations
 
-3. Установите зависимости:
-
-   ```bash
-   pip install -r requirements.txt
-   ```
-
-4. Обучите модель и запустите приложение:
-
-   ```bash
-   python -m src.train_model
-   streamlit run app.py
-   ```
-
-## Совместная работа
-
-1. Алексей работает в ветке `feature/alexey-data`, Азат — в `feature/azat-model`, Рома — в `feature/roman-dashboard`.
-2. Каждый участник отправляет изменения через Pull Request в ветку `main`.
-3. Перед слиянием убедитесь, что проверки GitHub Actions завершились успешно и приложение запускается.
-4. Не добавляйте в репозиторий виртуальное окружение, кэш, локальные настройки и секреты.
+The current application uses synthetic data and time-related features. It does not represent official transport statistics.
