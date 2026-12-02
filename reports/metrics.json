@@ -1,0 +1,22 @@
+{
+  "mae": 3.7579315059826954,
+  "mape": 20.549419004911233,
+  "baseline_mae": 4.105456349206349,
+  "baseline_mape": 21.418519251488608,
+  "train_rows": 1008,
+  "test_rows": 336,
+  "train_start": "2026-09-01 00:00:00",
+  "train_end": "2026-10-12 23:00:00",
+  "test_start": "2026-10-13 00:00:00",
+  "test_end": "2026-10-26 23:00:00",
+  "model": "RandomForestRegressor",
+  "baseline": "Mean passengers grouped by is_weekend and hour (train only)",
+  "features": [
+    "hour",
+    "day_of_week",
+    "is_weekend",
+    "rain_mm",
+    "event_flag"
+  ],
+  "mape_note": "Rows with zero actual passengers are excluded from MAPE"
+}
