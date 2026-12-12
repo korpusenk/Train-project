@@ -58,3 +58,30 @@ def test_training_artifacts_and_forecast_api(tmp_path):
     assert len(day) == 24
     assert day.loc[8, "forecast_passengers"] == hour
     assert (day["forecast_passengers"] >= 0).all()
+
+
+def test_metrics_on_holdout_and_default_context(tmp_path):
+    import numpy as np
+    from sklearn.metrics import mean_absolute_error
+
+    data = generate_data()
+    path = tmp_path / "data.csv"
+    data.to_csv(path, index=False)
+    scores = train_and_save(path, tmp_path / "forest.joblib", tmp_path / "scores.json")
+    holdout = pd.DataFrame(scores["comparison"])
+    assert holdout.actual.tolist() == data.passengers.tail(336).tolist()
+    for column, prefix in [("forest", ""), ("boost", "boost_"), ("baseline", "baseline_")]:
+        assert scores[prefix + "mae"] == pytest.approx(
+            mean_absolute_error(holdout.actual, holdout[column]), abs=0.0001)
+    boost = joblib.load(tmp_path / "boost.joblib")
+    x = add_features(data.tail(336)).assign(event_flag=0, rain_mm=0.0)
+    y = np.clip(boost.predict(x[FEATURES]), 0, None)
+    assert scores["default_boost_mape"] == pytest.approx(safe_mape(holdout.actual, y))
+    with pytest.raises(ValueError, match="Outdated"):
+        forecast_day("2026-10-27", model_path=tmp_path / "boost.joblib", expected_digest="old")
+
+
+@pytest.mark.parametrize("column,value", [("event_flag", 0.3), ("rain_mm", float("inf"))])
+def test_bad_scenario(column, value):
+    with pytest.raises(ValueError, match=column):
+        add_features(pd.DataFrame({"timestamp": ["2026-10-27"], column: [value]}))
