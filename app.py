@@ -1,12 +1,13 @@
 """Демонстрация почасового пассажиропотока на одном маршруте."""
 import json
+from hashlib import sha256
 from datetime import timedelta
 
 import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-from src.train_model import DATA, METRICS, MODEL, forecast_day
+from src.train_model import BOOST, DATA, METRICS, MODEL, forecast_day
 
 
 def flow_chart(frame, column, color, hourly=False):
@@ -21,28 +22,39 @@ def flow_chart(frame, column, color, hourly=False):
     figure.update_xaxes(tickformat="%H:%M" if hourly else "%d.%m", title=None)
     figure.update_yaxes(rangemode="tozero")
     figure.update_layout(height=310, margin=dict(l=0, r=10, t=10, b=0))
-    st.plotly_chart(figure, use_container_width=True)
+    st.plotly_chart(figure, width="stretch")
 
 
-def quality():
-    st.subheader("Качество на тестовом периоде")
-    if not METRICS.exists():
-        st.info("Для расчёта метрик выполните python -m src.train_model.")
-        return
-    scores = json.loads(METRICS.read_text(encoding="utf-8"))
-    start = pd.Timestamp(scores["test_start"])
-    end = pd.Timestamp(scores["test_end"])
-    st.caption(f"{start:%d.%m.%Y} — {end:%d.%m.%Y} · {scores['test_rows']} часов")
+def quality(scores):
+    st.subheader("Факт и прогноз на тестовом периоде")
+    frame = pd.DataFrame(scores["comparison"])
+    frame["timestamp"] = pd.to_datetime(frame["timestamp"])
+    days = frame.timestamp.dt.date.unique().tolist()
+    day = st.selectbox("День проверки", days, format_func=lambda d: d.strftime("%d.%m.%Y"))
+    shown = frame[frame.timestamp.dt.date == day].rename(columns={
+        "actual": "Факт", "forest": "Случайный лес", "boost": "Бустинг", "baseline": "Среднее"
+    })
+    chart = px.line(shown, x="timestamp", y=["Факт", "Случайный лес", "Бустинг", "Среднее"],
+                    color_discrete_sequence=["#152b44", "#db660e", "#147a71", "#9164ab"],
+                    labels={"value": "Пассажиры за час", "variable": "Метод"})
+    chart.update_layout(hovermode="x unified", legend_title_text="", legend_orientation="h")
+    chart.update_xaxes(title=None, tickformat="%H:%M")
+    st.plotly_chart(chart, width="stretch")
+    st.subheader(f"Ошибки за весь тестовый период · {len(frame)} часов")
+    st.caption(f"{days[0]:%d.%m.%Y} — {days[-1]:%d.%m.%Y}. Для проверки используем "
+               "либо известные осадки и события, либо условия по умолчанию на каждый час.")
+    default = st.toggle("Считать все дни сухими и без событий")
+    context = "default_" if default else ""
     rows = []
-    for method, prefix in [("Среднее по часу и типу дня", "baseline_"), ("Случайный лес", "")]:
+    for method, prefix in [("Среднее по часу и типу дня", "baseline_"),
+                           ("Случайный лес", context), ("Градиентный бустинг", context + "boost_")]:
         mape = scores[prefix + "mape"]
-        rows.append({
-            "Метод": method, "MAE, пасс.": f"{scores[prefix + 'mae']:.2f}",
-            "MAPE, %": "—" if mape is None else f"{mape:.2f}",
-        })
+        rows.append({"Метод": method, "MAE, пасс.": f"{scores[prefix + 'mae']:.2f}",
+                     "MAPE, %": "—" if mape is None else f"{mape:.2f}"})
     st.table(pd.DataFrame(rows).set_index("Метод"))
-    st.write("MAE показывает, на сколько пассажиров в среднем расходятся почасовой прогноз "
-             "и факт. MAPE выражает ошибку в процентах. Часы с нулевым фактом исключены из MAPE.")
+    st.caption("Переключатель меняет только таблицу. На графике условия известны. "
+               "MAE показывает среднюю абсолютную ошибку за час, MAPE выражает "
+               "её в процентах от факта за каждый час. При нулевом факте час исключаем из MAPE.")
 
 
 st.set_page_config(page_title="Пассажиропоток на маршруте", layout="wide")
@@ -67,21 +79,37 @@ with history_tab:
                f" · {len(visible)} почасовых наблюдений")
     flow_chart(visible, "passengers", "#247082")
 
-with quality_tab:
-    quality()
+rebuild = "Выполните python -m src.train_model и обновите страницу."
+try:
+    scores = json.loads(METRICS.read_text(encoding="utf-8"))
+    digest = sha256(DATA.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    if scores.get("data_sha256") != digest:
+        raise ValueError("Data changed")
+    with quality_tab:
+        quality(scores)
+except (OSError, ValueError, KeyError, TypeError, AttributeError, IndexError):
+    st.error("Метрики отсутствуют или устарели. " + rebuild)
+    st.stop()
 
 with forecast_tab:
     st.subheader("Прогноз на сутки")
+    method = st.radio("Модель", ["Случайный лес", "Градиентный бустинг"], horizontal=True)
+    artifact = MODEL if method == "Случайный лес" else BOOST
     day_col, rain_col, event_col = st.columns(3)
-    day = day_col.date_input("Дата прогноза", last_day + timedelta(days=1), format="DD.MM.YYYY")
+    day = day_col.date_input("Дата прогноза", last_day + timedelta(days=1), min_value=last_day + timedelta(days=1), format="DD.MM.YYYY")
     rain = rain_col.number_input("Осадки, мм за час", min_value=0.0, step=0.5)
     event = event_col.checkbox("Массовое событие")
     st.caption("Параметры сценария действуют все 24 часа. По умолчанию заданы 0 мм осадков "
                "и день без события. Погода и расписание мероприятий из внешних источников не загружаются.")
-    if not MODEL.exists():
-        st.info("Чтобы получить прогноз, обучите модель командой python -m src.train_model.")
+    if event:
+        st.warning(f"В обучении всего {scores['event_days']} дня с событием, все по понедельникам. "
+                   "Оценка эффекта ненадёжна, особенно для других дней недели.")
+    try:
+        forecast = forecast_day(day, rain_mm=rain, event_flag=event, model_path=artifact,
+                                expected_digest=digest)
+    except Exception as error:
+        st.error(f"Модель недоступна ({type(error).__name__}). " + rebuild)
         st.stop()
-    forecast = forecast_day(day, rain_mm=rain, event_flag=event)
     peak = forecast.loc[forecast["forecast_passengers"].idxmax()]
     total_col, peak_col = st.columns(2)
     total_col.metric("Пассажиров за сутки", f"{forecast.forecast_passengers.sum():,}".replace(",", " "))
@@ -91,4 +119,4 @@ with forecast_tab:
         st.dataframe(pd.DataFrame({
             "Время": forecast.timestamp.dt.strftime("%H:%M"),
             "Прогноз, пассажиров": forecast.forecast_passengers,
-        }), hide_index=True, use_container_width=True)
+        }), hide_index=True, width="stretch")

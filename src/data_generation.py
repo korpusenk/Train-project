@@ -92,11 +92,11 @@ def generate_data(days: int = DEFAULT_DAYS, seed: int = 42) -> pd.DataFrame:
 def main() -> None:
     data = generate_data()
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-    data.to_csv(OUTPUT, index=False)
-    print(f"Saved {len(data)} hourly rows to {OUTPUT}")
+    data.to_csv(OUTPUT, index=False, lineterminator="\n")
+    print(f"Сохранено {len(data)} строк в {OUTPUT}")
     print(
-        f"Date range: {data['date'].min()} — {data['date'].max()}; "
-        f"passengers: {data['passengers'].min()}–{data['passengers'].max()}"
+        f"Период {data['date'].min()} — {data['date'].max()}; "
+        f"пассажиров {data['passengers'].min()}–{data['passengers'].max()}"
     )
 
 

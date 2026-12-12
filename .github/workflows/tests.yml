@@ -18,15 +18,17 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          pip install pytest
+          pip install pytest==9.2.0
       - name: Generate synthetic dataset
         run: python -m src.data_generation
       - name: Validate data and build charts
         run: python -m src.analyze_data
+      - name: Train both models
+        run: python -m src.train_model
       - name: Run tests
         run: pytest -q
