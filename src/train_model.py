@@ -1,4 +1,4 @@
-"""Train and evaluate a simple hourly passenger-flow forecast (WSP-362)."""
+"""Train and evaluate a simple hourly passenger-flow forecast."""
 from __future__ import annotations
 
 import json

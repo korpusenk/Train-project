@@ -1,4 +1,4 @@
-"""Tests for the ML part of WSP-362."""
+"""Tests for hourly passenger forecasting."""
 import joblib
 import pandas as pd
 import pytest
